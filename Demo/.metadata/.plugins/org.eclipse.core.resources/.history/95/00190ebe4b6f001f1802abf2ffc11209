@@ -1,0 +1,9 @@
+package demo.in;
+
+public class StringMutable {
+	public static void main(String[] args) {
+		StringBuffer sbf = new StringBuffer("Hello Abhishek");
+		
+		System.out.println(sbf);
+	}
+}

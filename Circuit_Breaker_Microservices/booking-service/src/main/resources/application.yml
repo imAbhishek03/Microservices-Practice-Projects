@@ -1,0 +1,26 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: booking-service
+
+# Feign client settings (timeout handling)
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 2000   # 2 seconds connect timeout
+        readTimeout: 3000      # 3 seconds read timeout
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      paymentServiceCB:
+        registerHealthIndicator: true
+        slidingWindowSize: 10
+        minimumNumberOfCalls: 5
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+        permittedNumberOfCallsInHalfOpenState: 3
+        automaticTransitionFromOpenToHalfOpenEnabled: true

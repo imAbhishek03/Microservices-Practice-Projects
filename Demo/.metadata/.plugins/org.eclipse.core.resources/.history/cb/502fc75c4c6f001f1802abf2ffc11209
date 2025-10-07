@@ -1,0 +1,13 @@
+package demo.in;
+
+public class StringMutable {
+	public static void main(String[] args) {
+		StringBuffer sbf = new StringBuffer("Hello Abhishek");
+		
+		sbf.append(" Sharma");// Hello Abhishek Sharma
+		sbf.append(" Kumar ", 14, 7);
+		
+		
+		System.out.println(sbf);
+	}
+}
